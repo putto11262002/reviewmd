@@ -21,8 +21,37 @@ function initState(filePath: string): void {
   };
 }
 
-export async function startServer(filePath: string, port: number): Promise<void> {
+async function isPortAvailable(port: number): Promise<boolean> {
+  try {
+    const server = Bun.serve({
+      port,
+      fetch() {
+        return new Response("test");
+      },
+    });
+    server.stop();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function findAvailablePort(startPort: number): Promise<number> {
+  let port = startPort;
+  while (port < startPort + 100) {
+    if (await isPortAvailable(port)) {
+      return port;
+    }
+    port++;
+  }
+  throw new Error(`No available ports found between ${startPort} and ${startPort + 100}`);
+}
+
+export async function startServer(filePath: string, requestedPort: number): Promise<number> {
   initState(filePath);
+
+  // Find an available port starting from the requested port
+  const port = await findAvailablePort(requestedPort);
 
   const __dirname = new URL(".", import.meta.url).pathname;
 
@@ -132,6 +161,5 @@ export async function startServer(filePath: string, port: number): Promise<void>
     },
   });
 
-  console.log(`Server running at http://localhost:${port}`);
-  console.log("Press Ctrl+C to stop\n");
+  return port;
 }
