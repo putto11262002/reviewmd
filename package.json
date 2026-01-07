@@ -1,0 +1,23 @@
+{
+  "name": "reviewmd",
+  "version": "1.0.0",
+  "description": "CLI tool to review markdown files with inline comments",
+  "type": "module",
+  "bin": {
+    "reviewmd": "./src/cli.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/cli.ts",
+    "build": "bun build src/cli.ts --outdir dist --target bun",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bun-plugin-tailwind": "^0.1.2",
+    "marked": "^15.0.4",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.3.3"
+  }
+}

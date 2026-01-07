@@ -1,0 +1,136 @@
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Line table styles */
+.line-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", "Consolas", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.line-table tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.line-table tr:hover {
+  background: #f9fafb;
+}
+
+.line-number {
+  width: 50px;
+  padding: 4px 12px;
+  text-align: right;
+  color: #9ca3af;
+  user-select: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #f9fafb 0%, #f9fafb 80%, #e5e7eb 100%);
+  border-right: 1px solid #e5e7eb;
+  font-weight: 500;
+  vertical-align: top; /* Align to top for wrapped lines */
+}
+
+.line-number:hover {
+  background: linear-gradient(to right, #e5e7eb 0%, #e5e7eb 80%, #d1d5db 100%);
+  color: #3b82f6;
+}
+
+.line-content {
+  padding: 4px 12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.line-content pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Line selection states */
+tr.line-selected {
+  background: #dbeafe !important;
+}
+
+tr.line-selected .line-number {
+  background: linear-gradient(to right, #3b82f6 0%, #3b82f6 80%, #2563eb 100%);
+  color: white;
+  font-weight: bold;
+}
+
+tr.line-selected .line-content {
+  /* No border */
+}
+
+/* Comment highlight on lines */
+tr.line-commented {
+  background: #fef08a !important;
+}
+
+tr.line-commented .line-number {
+  background: linear-gradient(to right, #fde047 0%, #fde047 80%, #fbbf24 100%);
+  color: #92400e;
+  font-weight: bold;
+}
+
+tr.line-commented .line-content {
+  /* No border */
+}
+
+tr.line-commented:hover {
+  background: #fde047 !important;
+  cursor: pointer;
+}
+
+/* Comment popup */
+.comment-popup {
+  position: fixed;
+  z-index: 1000;
+}
+
+/* Two column layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  height: calc(100vh - 64px);
+  gap: 0;
+}
+
+.markdown-column {
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.comments-column {
+  overflow-y: auto;
+  border-left: 1px solid #e5e7eb;
+  background: #fafafa;
+}
+
+/* Comment card hover */
+.comment-card {
+  transition: all 0.2s ease;
+}
+.comment-card:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
