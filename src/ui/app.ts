@@ -7,7 +7,7 @@
   // DOM elements
   const markdownContent = document.getElementById('markdown-content');
   const filePath = document.getElementById('file-path');
-  const commentCount = document.getElementById('comment-count');
+  const toggleSidebarText = document.getElementById('toggle-sidebar-text');
   const commentsList = document.getElementById('comments-list');
   const commentPopup = document.getElementById('comment-popup');
   const selectedTextPreview = document.getElementById('selected-text-preview');
@@ -296,7 +296,7 @@
   // Update comment count
   function updateCommentCount() {
     const count = comments.length;
-    commentCount.textContent = count + ' comment' + (count !== 1 ? 's' : '');
+    toggleSidebarText.textContent = 'Comments (' + count + ')';
   }
 
   // Render comments list
