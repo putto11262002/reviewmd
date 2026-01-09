@@ -113,6 +113,11 @@ tr.line-commented:hover {
   grid-template-columns: 1fr 400px;
   height: calc(100vh - 64px);
   gap: 0;
+  transition: grid-template-columns 0.3s ease;
+}
+
+.main-grid.sidebar-collapsed {
+  grid-template-columns: 1fr 0px;
 }
 
 .markdown-column {
@@ -124,6 +129,14 @@ tr.line-commented:hover {
   overflow-y: auto;
   border-left: 1px solid #e5e7eb;
   background: #fafafa;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.main-grid.sidebar-collapsed .comments-column {
+  opacity: 0;
+  transform: translateX(100%);
+  overflow: hidden;
+  pointer-events: none;
 }
 
 /* Comment card hover */

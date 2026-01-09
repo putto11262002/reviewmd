@@ -13,6 +13,8 @@
   const selectedTextPreview = document.getElementById('selected-text-preview');
   const commentInput = document.getElementById('comment-input');
   const toast = document.getElementById('toast');
+  const mainGrid = document.querySelector('.main-grid');
+  const toggleSidebarBtn = document.getElementById('toggle-sidebar');
 
   // Initialize
   async function init() {
@@ -74,6 +76,9 @@
 
     // Submit review
     document.getElementById('submit-review').addEventListener('click', submitReview);
+
+    // Toggle sidebar
+    toggleSidebarBtn.addEventListener('click', toggleSidebar);
 
     // Close popup on outside click
     document.addEventListener('mousedown', (e) => {
@@ -405,6 +410,11 @@
       console.error('Error submitting review:', err);
       showToast('Error submitting review', true);
     }
+  }
+
+  // Toggle sidebar
+  function toggleSidebar() {
+    mainGrid.classList.toggle('sidebar-collapsed');
   }
 
   // Show toast notification
