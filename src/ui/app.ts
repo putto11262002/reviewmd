@@ -28,7 +28,10 @@
     try {
       const res = await fetch('/api/content');
       const data = await res.json();
-      filePath.textContent = data.filePath;
+
+      // Extract just the filename from the full path
+      const filename = data.filePath.split('/').pop();
+      filePath.textContent = filename;
 
       // Use pre-rendered HTML with line numbers
       markdownContent.innerHTML = data.renderedHtml;
