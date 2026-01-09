@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.js
+*.js.map
+
+# Bun
+.bun/
+bun.lockb
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files (keep in git but listed for reference)
+# test*.md
+# test-wrapping.md
+
+# Backup files created by the tool
+*.md.backup.*
+
+# Temp/debug
+.playwright-mcp/
